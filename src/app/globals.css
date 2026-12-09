@@ -1,0 +1,621 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The site is light. `.dark` is no longer set on <html>, so shadcn's dark:
+   styles stay off; the variant is kept for the library's components. */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.tone-alu, .tone-alu *)));
+
+/* ---------------------------------------------------------------------------
+   "Cockpit Panel". Dark gunmetal consoles and molded aluminum panels; every
+   control is a physical switch (raised -> gold liquid fill -> pressed).
+   Text contrast (WCAG): ink/alu 14.3 · ink-muted/alu 5.4 · gold-800/alu 5.9 ·
+   bone/console 14.5 · steel/console 6.3 · bone/deep 16.2 · night/gold 9.3.
+   Never use gold-500 as text on aluminum; use gold-800 (`text-accent-text`).
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Deep bay: cinematic backgrounds and recessed wells. */
+  --color-night: #ffffff;
+  /* Console: the dark panel surface, and its lighter / darker machining. */
+  --color-gunmetal-900: #f4f5f7;
+  --color-gunmetal-800: #f2f3f5;
+  --color-gunmetal-700: #e3e6ea;
+  /* Light text on dark. */
+  --color-bone: #16191d;
+  /* Aluminum: the light panel (the reference button's face, a touch cooler). */
+  --color-alu: #ffffff;
+  --color-alu-200: #f2f3f5;
+  --color-ink: #16191d;
+  --color-ink-muted: #575d66;
+  --color-steel: #575d66;
+  --color-gold-400: #f2c75c;
+  --color-gold-500: #e3b04b;
+  --color-gold-800: #6e5214;
+
+  --ease-flight: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The reference button's fill curve. */
+  --ease-liquid: cubic-bezier(0.55, 0, 0.1, 1);
+  --duration-quick: 180ms;
+  --duration-base: 420ms;
+  --duration-slow: 900ms;
+
+  /* Depth hierarchy: controls / cards / recessed bays. */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-bay: 1.75rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), var(--font-geist), sans-serif;
+  --font-heading: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Gold that is legible as *text* on the current surface. */
+  --color-accent-text: var(--accent-text);
+  /* The molded surface of the current tone. */
+  --color-surface: var(--surface);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Default tone: the deep bay. */
+:root {
+  --radius: 0.75rem;
+
+  --background: var(--color-night);
+  --foreground: var(--color-bone);
+  --card: var(--color-gunmetal-900);
+  --card-foreground: var(--color-bone);
+  --popover: var(--color-gunmetal-900);
+  --popover-foreground: var(--color-bone);
+  --primary: var(--color-gold-500);
+  --primary-foreground: var(--color-night);
+  --secondary: var(--color-gunmetal-800);
+  --secondary-foreground: var(--color-bone);
+  --muted: var(--color-gunmetal-800);
+  --muted-foreground: var(--color-steel);
+  --accent: var(--color-gunmetal-700);
+  --accent-foreground: var(--color-bone);
+  --accent-text: var(--color-gold-800);
+  --destructive: #b42318;
+  --border: rgb(22 25 29 / 0.1);
+  --input: rgb(22 25 29 / 0.16);
+  --ring: var(--color-gold-800);
+
+  /* Soft-UI depth for this tone. */
+  --surface: var(--color-night);
+  --sh-dark: #dde0e5;
+  --sh-light: #ffffff;
+  /* The liquid fill (primary) and what sits on it. */
+  --fill: var(--color-gold-500);
+  --on-fill: var(--color-ink);
+  /* The secondary fill is the opposite tone. */
+  --fill-alt: var(--color-ink);
+  --on-fill-alt: var(--color-alu);
+}
+
+/* Console: a raised dark panel. */
+.tone-console {
+  --background: var(--color-gunmetal-900);
+  --surface: var(--color-gunmetal-900);
+  --sh-dark: #d6dae0;
+  --sh-light: #ffffff;
+}
+
+/* Aluminum: the light panel for dense content (solutions, FAQ, legal). */
+.tone-alu {
+  --background: var(--color-alu);
+  --foreground: var(--color-ink);
+  --card: var(--color-alu);
+  --card-foreground: var(--color-ink);
+  --popover: #f3f4f5;
+  --popover-foreground: var(--color-ink);
+  --secondary: var(--color-alu-200);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-alu-200);
+  --muted-foreground: var(--color-ink-muted);
+  --accent: var(--color-alu-200);
+  --accent-foreground: var(--color-ink);
+  --accent-text: var(--color-gold-800);
+  --destructive: #b42318;
+  --border: rgb(22 25 29 / 0.1);
+  --input: rgb(22 25 29 / 0.16);
+  --ring: var(--color-gold-800);
+
+  --surface: var(--color-alu);
+  --sh-dark: #dde0e5;
+  --sh-light: #ffffff;
+  --fill-alt: var(--color-ink);
+  --on-fill-alt: var(--color-alu);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Safety net against sideways scroll. `clip` (not `hidden`) keeps
+     position: sticky working because it creates no scroll container. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-ink);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Anchor targets clear the fixed header. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Media can't be selected or dragged out (right-click is blocked by
+     ImageGuard). This only deters casual saving; it is not protection. */
+  img,
+  video,
+  picture,
+  canvas {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Scrollbar: a recessed console track with a raised gunmetal grip that
+     lights gold under the pointer. */
+  html {
+    scrollbar-color: var(--color-gunmetal-700) var(--color-night);
+    scrollbar-width: thin;
+    /* Keep the scrollbar's space reserved: menus and selects that lock scroll
+       (Lenis stop, Radix Select) no longer make the layout jump sideways. */
+    scrollbar-gutter: stable;
+  }
+  /* Radix (Select, etc.) locks scroll by adding a right margin the size of the
+     scrollbar. The gutter above already reserves that space, so the extra
+     margin would shove the page sideways: cancel it. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-night);
+    box-shadow: inset 1px 0 0 #e3e6ea;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--color-night);
+    border-radius: 999px;
+    background: #cfd3d9;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-500);
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--color-night);
+  }
+}
+
+/* ---------------------------------------------------------------- type --- */
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+}
+
+/* Condensed, heavy, uppercase headline: the site's signature, display only. */
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* Control and small-label type: sentence case, slightly expanded. */
+@utility label {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.005em;
+}
+
+/* Real data only: NMLS numbers, phone digits, step counters. */
+@utility mono-data {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 88rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* -------------------------------------------------------------- depth --- */
+
+/* A control standing proud of the panel. */
+@utility raised {
+  background-color: var(--surface);
+  box-shadow:
+    6px 6px 12px var(--sh-dark),
+    -6px -6px 12px var(--sh-light);
+}
+
+/* A card: the same light, wider and softer. */
+@utility raised-soft {
+  background-color: var(--surface);
+  box-shadow:
+    12px 12px 28px var(--sh-dark),
+    -12px -12px 28px var(--sh-light);
+}
+
+/* A control pushed into the panel (pressed / selected). */
+@utility pressed {
+  background-color: var(--surface);
+  box-shadow:
+    inset 4px 4px 12px var(--sh-dark),
+    inset -4px -4px 12px var(--sh-light);
+}
+
+/* A recessed well: inputs, readouts, the 3D bay. */
+@utility well {
+  background-color: var(--surface);
+  box-shadow:
+    inset 3px 3px 8px var(--sh-dark),
+    inset -3px -3px 8px var(--sh-light);
+}
+
+/* ------------------------------------------------------------- liquid --- */
+
+/* The reference button's hover: two ellipses rise from below and flood the
+   control with `--fill`; text flips to `--on-fill`. Hover only where a
+   pointer can hover; keyboard focus shows the same fill. */
+@utility liquid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.2s ease-in,
+    border-color 0.2s ease-in,
+    box-shadow 0.2s ease-in;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    transition:
+      top 0.5s 0.1s var(--ease-liquid),
+      transform 0.5s 0.1s var(--ease-liquid),
+      background-color 0.5s 0.1s var(--ease-liquid);
+  }
+  &::before {
+    left: 50%;
+    top: 100%;
+    width: 140%;
+    height: 180%;
+    transform: translateX(-50%) scaleY(1) scaleX(1.25);
+    background-color: rgb(0 0 0 / 0.05);
+  }
+  &::after {
+    left: 55%;
+    top: 180%;
+    width: 160%;
+    height: 190%;
+    transform: translateX(-50%) scaleY(1) scaleX(1.45);
+    background-color: var(--liquid, var(--fill));
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--on-liquid, var(--on-fill));
+      border-color: var(--liquid, var(--fill));
+    }
+    &:hover::before {
+      top: -35%;
+      background-color: var(--liquid, var(--fill));
+      transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+    }
+    &:hover::after {
+      top: -45%;
+      transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+    }
+  }
+  &:focus-visible {
+    color: var(--on-liquid, var(--on-fill));
+  }
+  &:focus-visible::before {
+    top: -35%;
+    background-color: var(--liquid, var(--fill));
+    transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+  }
+  &:focus-visible::after {
+    top: -45%;
+    transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+  }
+}
+
+/* Secondary controls fill with the opposite tone instead of gold. */
+@utility liquid-alt {
+  --liquid: var(--fill-alt);
+  --on-liquid: var(--on-fill-alt);
+}
+
+/* Hero caption motion: a split-flap flip and a boarding-pass re-print. */
+@keyframes flap {
+  from {
+    transform: perspective(420px) rotateX(-85deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes reprint {
+  from {
+    transform: translateY(-35%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/*
+ * Loading splash (components/site/splash). Shown only while the boot script
+ * has set <html data-splash="run">. Timeline from first paint:
+ *   0.15–2.5s  gold outlines draw (staggered per part, see splash/index.tsx)
+ *   2.3–3.1s   the artwork fades in behind them
+ *   2.75–3.45s the outlines fade away
+ *   2.95–3.85s one sheen passes
+ *   3.6s       the controller glides the logo into the header (0.9s)
+ * Only the outlines repaint; fill, sheen, backdrop and glide are composited.
+ * The fallback at 7s clears the screen only if scripts never load: once the
+ * controller runs (<html data-splash-controlled>), it owns the exit, waits for
+ * the hero (up to 9s) and always glides the logo into the header.
+ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  animation: splash-fallback 400ms ease 7s forwards;
+}
+html[data-splash="run"] .splash {
+  display: grid;
+}
+html[data-splash="run"] [data-logo-target] {
+  opacity: 0;
+  animation: splash-fallback-in 300ms ease 7s forwards;
+}
+html[data-splash-controlled] .splash,
+html[data-splash-controlled] [data-logo-target] {
+  animation: none;
+}
+.splash__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-night);
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+.splash__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+}
+/* Loading line: only while the splash waits for the hero (`.is-waiting`). */
+.splash__wait {
+  position: relative;
+  width: min(40vw, 240px);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(22 25 29 / 0.08);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.splash__wait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  transform: translateX(-100%);
+  will-change: transform;
+  animation: splash-wait 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.splash.is-waiting .splash__wait {
+  opacity: 1;
+}
+.splash.is-leaving .splash__wait {
+  opacity: 0;
+  transition-duration: 200ms;
+}
+@keyframes splash-wait {
+  to {
+    transform: translateX(250%);
+  }
+}
+.splash__logo {
+  position: relative;
+  width: min(78vw, 720px);
+  aspect-ratio: 1200 / 262;
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.splash__logo > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.splash__fill {
+  opacity: 0;
+  will-change: opacity;
+  animation: logo-fill-in 800ms cubic-bezier(0.4, 0, 0.2, 1) 2300ms forwards;
+}
+.splash__lines {
+  will-change: opacity;
+  animation: logo-fade-out 700ms cubic-bezier(0.4, 0, 0.2, 1) 2750ms forwards;
+}
+.splash__lines path {
+  fill: none;
+  stroke: url(#tgma-logo-bright-fill);
+  stroke-width: 2.6; /* viewBox units: ~1.5px at full size */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: logo-draw var(--t) cubic-bezier(0.65, 0, 0.35, 1) var(--d) forwards;
+}
+@media (max-width: 640px) {
+  .splash__lines path {
+    stroke-width: 5;
+  }
+}
+/* The sheen brightens the artwork it crosses and leaves the white untouched. */
+.splash__sheen {
+  overflow: hidden;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.splash__sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  will-change: transform;
+  animation: logo-sheen 900ms cubic-bezier(0.45, 0, 0.25, 1) 2950ms forwards;
+}
+.splash.is-skipped .splash__lines,
+.splash.is-skipped .splash__sheen {
+  display: none;
+}
+.splash.is-skipped .splash__fill {
+  animation: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash__lines,
+  .splash__sheen {
+    display: none;
+  }
+  .splash__fill {
+    animation: none;
+    opacity: 1;
+  }
+}
+.splash.is-leaving {
+  pointer-events: none;
+}
+.splash.is-leaving .splash__bg {
+  opacity: 0;
+}
+.splash.is-leaving.is-fading .splash__logo {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes logo-fill-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes logo-sheen {
+  to {
+    transform: translateX(460%) skewX(-18deg);
+  }
+}
+@keyframes splash-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes splash-fallback-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

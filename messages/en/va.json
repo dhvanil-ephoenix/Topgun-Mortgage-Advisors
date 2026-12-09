@@ -1,0 +1,83 @@
+{
+  "Va": {
+    "metaTitle": "VA home loans for veterans & military families",
+    "metaDescription": "Use your VA home loan benefit with Top Gun Mortgage Advisors®: no down payment, no monthly mortgage insurance, and Certified Military Home Specialists® on your crew.",
+    "eyebrow": "VA Home Loan Benefit",
+    "title": "You earned it. We'll fly it home.",
+    "body": "No down payment. No monthly mortgage insurance. For eligible Veterans, Active Duty, and surviving spouses, guided by Certified Military Home Specialists®.",
+    "ctaPrimary": "Choose a specialist",
+    "ctaSecondary": "Call (844) 845-TGMA",
+    "heroAlt": "A family home with an American flag on the porch",
+    "subnav": {
+      "label": "On this page",
+      "benefits": "Benefits",
+      "programs": "VA programs",
+      "specialists": "Specialists",
+      "faq": "FAQ"
+    },
+    "benefits": {
+      "title": "Your benefit unlocks more buying power",
+      "items": {
+        "down": {
+          "title": "No down payment",
+          "body": "VA-backed purchase loans can finance up to 100% of the price, so savings can go to closing costs and the move."
+        },
+        "pmi": {
+          "title": "No monthly mortgage insurance",
+          "body": "VA loans don't require private mortgage insurance. A one-time VA funding fee may apply unless you're exempt."
+        },
+        "crew": {
+          "title": "A crew that speaks military",
+          "body": "From PCS orders to your Certificate of Eligibility, our specialists keep the process simple and on schedule."
+        }
+      }
+    },
+    "programs": {
+      "title": "Ways to use your benefit",
+      "body": "Each one runs through the same mission process: CCMP within hours, CMP once your documents are accepted."
+    },
+    "specialists": {
+      "title": "Certified Military Home Specialists®",
+      "body": "These partners hold the Certified Military Home Specialist® designation and lead TGMA's VA missions."
+    },
+    "process": {
+      "title": "Same mission process, built for service members",
+      "body": "Apply with your Wingman, get your CCMP, upload your COE and documents, receive your CMP, then shop with confidence. Our average from submission to clear to close is under 15 days."
+    },
+    "faq": {
+      "title": "Questions from military families",
+      "items": {
+        "eligible": {
+          "q": "Who is eligible for a VA home loan?",
+          "a": "Veterans, active-duty service members, and National Guard and Reserve members who meet minimum service requirements may be eligible, as may some surviving spouses. Your Certificate of Eligibility (COE) shows lenders your entitlement."
+        },
+        "coe": {
+          "q": "How do I get my Certificate of Eligibility?",
+          "a": "You can request it through the VA, or your Wingman can help request it during your application. Veterans typically need a DD-214; active-duty members usually need a statement of service."
+        },
+        "down": {
+          "q": "Do I really need no down payment?",
+          "a": "In most cases a VA-backed purchase loan doesn't require a down payment when the price doesn't exceed the appraised value. You'll still have closing costs, which your CCMP estimates up front."
+        },
+        "fee": {
+          "q": "What is the VA funding fee?",
+          "a": "It's a one-time fee paid to the VA that helps keep the program running. It can often be financed into the loan, and some borrowers are exempt, such as many veterans receiving VA disability compensation."
+        },
+        "again": {
+          "q": "Can I use my VA benefit more than once?",
+          "a": "Yes. Your entitlement can be used again over your lifetime, and in some cases restored after a VA loan is paid off. Your Wingman will review your entitlement with you."
+        },
+        "condo": {
+          "q": "Can I buy a condo with a VA loan?",
+          "a": "Yes, as long as the condo project is VA-approved. We'll check the project's status early so you don't fall for a home you can't finance."
+        }
+      }
+    },
+    "closing": {
+      "title": "It's an honor to serve you",
+      "body": "Whether you're on to your next station or it's time to put down roots, your Wingman is ready.",
+      "cta": "Select your Wingman"
+    },
+    "disclaimer": "Top Gun Mortgage Advisors® is not affiliated with or endorsed by the U.S. Department of Veterans Affairs or any government agency. VA loan eligibility, entitlement and funding fees are determined by the VA. All loans subject to credit approval. This is not a commitment to lend."
+  }
+}

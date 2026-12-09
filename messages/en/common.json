@@ -1,0 +1,89 @@
+{
+  "Metadata": {
+    "siteName": "Top Gun Mortgage Advisors®",
+    "title": "Top Gun Mortgage Advisors® powered by Mpire Financial NMLS#2108504",
+    "titleTemplate": "%s | Top Gun Mortgage Advisors®",
+    "ogAlt": "Top Gun Mortgage Advisors® logo",
+    "description": "Top Gun Mortgage Advisors® offers VA, FHA, and strategic loans with fast approvals and Clear Mortgage Plans. Your mission is our mission."
+  },
+  "Brand": {
+    "name": "Top Gun Mortgage Advisors®",
+    "short": "TGMA",
+    "tagline": "Your Mission is Our Mission",
+    "six": "We've got your six.",
+    "logoAlt": "Top Gun Mortgage Advisors® logo",
+    "nmls": "NMLS# 2108504"
+  },
+  "Nav": {
+    "label": "Main",
+    "home": "Home",
+    "crew": "Our Crew",
+    "mission": "Our Mission",
+    "process": "Our Process",
+    "solutions": "Solutions",
+    "va": "VA Loans",
+    "contact": "Contact",
+    "apply": "Apply Online",
+    "call": "Call (844) 845-TGMA",
+    "callShort": "Call us",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu",
+    "skip": "Skip to content",
+    "close": "Close",
+    "talkTitle": "Talk to a Wingman",
+    "sections": "Explore the site",
+    "solutionsTitle": "Loan solutions"
+  },
+  "Contact": {
+    "phoneDisplay": "(844) 845-TGMA",
+    "phoneDigits": "(844) 845-8462",
+    "phoneHref": "tel:+18448458462",
+    "email": "tgma_help@mpirefi.com",
+    "hq": "Mpire World Headquarters",
+    "street": "189 S Orange Ave, Ste 2020",
+    "city": "Orlando, FL 32801",
+    "hoursTitle": "Hours",
+    "hoursWeek": "Monday to Friday",
+    "hoursTime": "9:00 am to 6:00 pm",
+    "afterHours": "After hours, Saturday & Sunday: by appointment, because",
+    "afterHoursQuote": "If you're working, we're working"
+  },
+  "Footer": {
+    "tagline": "Process-powered, client-focused mortgage advice. From application to closing, we've got your six.",
+    "explore": "Explore",
+    "solutions": "Solutions",
+    "core": "Core Financial Solutions",
+    "strategic": "Strategic Financial Solutions",
+    "specialty": "Specialty Financial Solutions",
+    "allSolutions": "Loan finder",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "nmlsAccess": "NMLS Consumer Access",
+    "reachUs": "Reach us",
+    "eho": "Equal Housing Opportunity",
+    "disclaimer": "Top Gun Mortgage Advisors® | NMLS# 2108504 | A registered d/b/a of Mpire Financial Group LLC | NMLS# 2108504 | Licensed in AL, CA, FL, GA, IL, IN, MI, MN, NC, OH, PA, SC, TN, VA | Mortgage broker & correspondent lender only.",
+    "legalDisclaimer": "Legal disclaimer: this information is not intended to be an indication of loan qualification, loan approval or commitment to lend. Other limitations may apply. Not a commitment to lend. Terms and conditions apply. All loans subject to credit approval.",
+    "newYork": "This site is not authorized by the New York State Department of Financial Services. No mortgage loan applications for properties located in the State of New York will be accepted through this site.",
+    "copyright": "© <year></year> Mpire Financial Group LLC. All rights reserved."
+  },
+  "Common": {
+    "learnMore": "Learn more",
+    "backHome": "Back to home",
+    "viewAll": "View all",
+    "programs": "{count, plural, one {# program} other {# programs}}",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist. Let's get you back on your flight path.",
+    "backHome": "Back to home"
+  },
+  "Breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home",
+    "solutions": "Solutions",
+    "va": "VA home loans"
+  }
+}

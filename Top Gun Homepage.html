@@ -1,0 +1,624 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Top Gun Homepage Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: calm, white, photo-led. One typeface, sentence-case headlines, soft rounded panels. Navy carries the brand; amber is a rare highlight. A single contrail curve is the only aviation flourish. Single light look by choice. */
+:root{
+  --navy:#0b2240; --navy-2:#14335c; --sky:#e9f0f8; --mist:#f5f7fa; --white:#ffffff;
+  --ink:#0d1726; --soft:#5d6b7c; --line:#e3e8ee; --amber:#e0a33a; --amber-wash:#fdf4e4;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-lg:28px; --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--navy-2);outline-offset:3px;border-radius:6px}
+.h2{font-size:clamp(2rem,3.6vw,2.9rem)}
+.lead{color:var(--soft);font-size:1.12rem;max-width:56ch}
+.sec{padding-block:clamp(72px,9vw,120px)}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+.head{display:grid;gap:16px;margin-bottom:52px}
+.kicker{font-size:.9rem;font-weight:600;color:var(--navy-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1 var(--font);padding:17px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-line{border-color:var(--line);background:var(--white);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-amber:hover{background:#ebb352}
+.circ{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex-shrink:0;transition:transform .2s}
+.circ svg{width:18px;height:18px}
+.link{font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.link::after{content:"→";transition:transform .2s}
+.link:hover::after{transform:translateX(4px)}
+
+/* image placeholder: one consistent, quiet treatment */
+.img{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(165deg,var(--tone-a,#c9d6e4),var(--tone-b,#8ea4bc));max-width:100%}
+.img::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 75% 15%,rgba(255,255,255,.55),transparent 60%)}
+.img .cap{position:absolute;left:16px;bottom:14px;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.02em}
+
+/* section notes for the team */
+.note{display:none;position:absolute;top:14px;left:max(14px,env(safe-area-inset-left,0px));z-index:5;font:600 .72rem/1.35 var(--font);background:#ff3d7f;color:#fff;padding:6px 10px;border-radius:8px;max-width:calc(100% - 28px)}
+.show-notes .note{display:block}
+.rel{position:relative}
+.notes-toggle{position:fixed;z-index:60;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px 9px 10px;font:600 .78rem/1 var(--font);cursor:pointer;box-shadow:0 6px 24px rgba(13,23,38,.12)}
+.notes-toggle .sw{width:30px;height:18px;border-radius:999px;background:#cfd7e0;position:relative;transition:background .15s}
+.notes-toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
+.show-notes .notes-toggle .sw{background:#ff3d7f}
+.show-notes .notes-toggle .sw::after{transform:translateX(12px)}
+
+/* 01 header */
+.util{font-size:.8rem;color:var(--soft);border-bottom:1px solid var(--line)}
+.util .wrap{display:flex;justify-content:flex-end;gap:24px;padding-block:9px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px)}
+.hdr .wrap{display:flex;align-items:center;gap:36px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);flex-shrink:0}
+.logo svg{width:38px;height:22px}
+.logo b{font-weight:800;font-size:1.08rem;letter-spacing:-.01em;line-height:1}
+.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;color:var(--soft);margin-top:3px}
+.nav{display:flex;gap:30px;font-weight:500;font-size:.96rem}
+.nav a:hover{color:var(--navy-2)}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:20px;font-weight:600;font-size:.96rem}
+.hdr .right .btn{padding:13px 22px;font-size:.94rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+.mnav{border-top:1px solid var(--line)}
+.mnav .wrap{display:grid;padding-block:8px 24px}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+.mnav .btn{margin-top:16px}
+
+/* 02 hero */
+.hero{padding-block:56px 40px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.hero-copy{display:grid;gap:26px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;font-weight:600;color:var(--navy-2)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);border-radius:2px}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.hero .lead{font-size:1.2rem}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--soft)}
+.stars{color:var(--amber);letter-spacing:1px;font-size:1rem}
+.rating b{color:var(--ink)}
+.hero-vis{position:relative;min-width:0}
+.hero-vis .img{aspect-ratio:5/5.4;border-radius:var(--r-lg);--tone-a:#bccfe3;--tone-b:#6f8fb2}
+.contrail{position:absolute;inset:0;pointer-events:none}
+.plan{position:absolute;left:-36px;bottom:36px;width:min(300px,78%);background:var(--white);border-radius:var(--r);box-shadow:0 24px 60px -18px rgba(11,34,64,.35);padding:22px;display:grid;gap:14px}
+.plan .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan .top span{font-size:.78rem;font-weight:600;color:var(--soft)}
+.plan .ok{font-size:.72rem;font-weight:600;color:#1d7a4c;background:#e6f4ec;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.plan .big{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .big small{font-size:.9rem;color:var(--soft);font-weight:500;letter-spacing:0}
+.plan dl{margin:0;display:grid;gap:8px;font-size:.88rem}
+.plan dl div{display:flex;justify-content:space-between;gap:10px}
+.plan dt{color:var(--soft)}
+.plan dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.plan .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.plan .bar i{display:block;height:100%;width:50%;background:var(--navy);border-radius:999px}
+.plan .foot{font-size:.76rem;color:var(--soft)}
+.badge-time{position:absolute;right:22px;top:22px;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 16px;font-size:.84rem;font-weight:600;display:flex;gap:8px;align-items:center;backdrop-filter:blur(6px)}
+.badge-time i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.goal{display:flex;align-items:center;gap:14px;padding:18px 18px 18px 20px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,box-shadow .2s;background:var(--white)}
+.goal:hover{border-color:#c9d3de;box-shadow:0 10px 30px -14px rgba(11,34,64,.25)}
+.goal:hover .circ{transform:translateX(3px)}
+.goal .ic{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--navy);flex-shrink:0}
+.goal .ic svg{width:22px;height:22px}
+.goal b{font-weight:600;font-size:1rem;flex:1}
+.goal .circ{width:36px;height:36px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* 03 trust */
+.trust .wrap{display:flex;justify-content:center;align-items:center;gap:18px 48px;flex-wrap:wrap;padding-block:36px;color:#8592a1;font-weight:600;font-size:.95rem}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px}
+
+/* 04 flight plan */
+.panel{background:var(--mist);border-radius:var(--r-lg);padding:clamp(36px,6vw,72px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--white);border-radius:var(--r);padding:28px 24px;display:grid;gap:12px;align-content:start}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:.92rem}
+.step:last-child .n{background:var(--navy);color:#fff}
+.step .t{font-size:.82rem;font-weight:600;color:#a06d17}
+.step h3{font-size:1.25rem;letter-spacing:-.015em}
+.step p{font-size:.95rem;color:var(--soft)}
+.panel .ctas{margin-top:40px;display:flex;justify-content:center}
+
+/* 05 audiences */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.acard{display:grid;gap:18px;align-content:start}
+.acard .img{aspect-ratio:4/3}
+.acard h3{font-size:1.3rem;letter-spacing:-.015em}
+.acard p{color:var(--soft);font-size:.97rem;margin-top:-8px}
+.acard:hover .img{filter:brightness(1.04)}
+.acard:hover .link::after{transform:translateX(4px)}
+
+/* 06 programs */
+.prog{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:72px;align-items:start}
+.prog .side{display:grid;gap:18px;position:sticky;top:110px}
+.sixty{font-size:clamp(4.5rem,8vw,6.5rem);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--navy)}
+.sixty span{color:var(--amber)}
+.pills{display:inline-flex;gap:4px;background:var(--mist);border-radius:999px;padding:5px;margin-bottom:22px;max-width:100%;overflow-x:auto}
+.pills button{border:0;background:transparent;border-radius:999px;padding:11px 20px;font:600 .94rem/1 var(--font);color:var(--soft);cursor:pointer;white-space:nowrap}
+.pills button[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(13,23,38,.08)}
+.plist{display:grid}
+.prow{display:flex;align-items:center;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.prow:first-child{border-top:1px solid var(--line)}
+.prow div{flex:1;min-width:0}
+.prow b{font-weight:600;font-size:1.06rem}
+.prow p{color:var(--soft);font-size:.93rem}
+.prow .circ{width:36px;height:36px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.prow:hover .circ{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* 07 VA */
+.va{background:var(--navy);color:#fff;border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);position:relative}
+.va .txt{padding:clamp(36px,6vw,72px);display:grid;gap:22px;align-content:center;position:relative;z-index:1}
+.va .kicker{color:var(--amber)}
+.va .lead{color:#b9c7d8}
+.checks{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+.checks svg{width:20px;height:20px;flex-shrink:0;margin-top:3px;color:var(--amber)}
+.va .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.va .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.va .btn-ghost:hover{border-color:#fff}
+.va .img{border-radius:0;height:100%;min-height:340px;--tone-a:#5b7a68;--tone-b:#1f3326}
+.spec{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px}
+.spec .avs{display:flex}
+.spec .avs span{width:38px;height:38px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:#fff;background:var(--navy-2)}
+.spec .avs span+span{margin-left:-10px;background:#a06d17}
+.spec b{display:block;font-size:.92rem}
+.spec small{color:var(--soft);font-size:.8rem}
+
+/* 08 stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:8px 28px;display:grid;gap:8px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .v{font-size:clamp(2.6rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.45em;font-weight:700;letter-spacing:-.01em;color:var(--soft)}
+.stat p{color:var(--soft);font-size:.95rem}
+
+/* 09 crew */
+.row-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.row-head .head{margin-bottom:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.arrows button:hover{border-color:var(--ink)}
+.arrows svg{width:18px;height:18px}
+.crew{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.crew::-webkit-scrollbar{display:none}
+.mem{scroll-snap-align:start;display:grid;gap:14px;align-content:start}
+.mem .img{aspect-ratio:4/5}
+.mem h4{font-size:1.12rem;letter-spacing:-.01em}
+.mem p{color:var(--soft);font-size:.9rem;margin-top:-8px}
+.mem .tag{display:inline-block;font-size:.72rem;font-weight:600;color:#8a5c12;background:var(--amber-wash);padding:4px 9px;border-radius:999px;margin-right:4px}
+
+/* 10 reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv{background:var(--mist);border-radius:var(--r);padding:30px;display:grid;gap:22px;align-content:space-between}
+.rv blockquote{margin:0;font-size:1.04rem;line-height:1.6}
+.rv .by{display:flex;gap:12px;align-items:center}
+.rv .by i{width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.82rem}
+.rv .by b{display:block;font-size:.94rem}
+.rv .by small{color:var(--soft);font-size:.82rem}
+.rev-score{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:4px;color:var(--soft);font-size:.95rem}
+.rev-score b{color:var(--ink);font-size:1.1rem}
+
+/* 11 tools (mad-lib estimator) */
+.est{background:var(--sky);border-radius:var(--r-lg);padding:clamp(36px,6vw,72px);display:grid;gap:36px;justify-items:center;text-align:center}
+.sentence{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;line-height:1.9;max-width:900px}
+.sentence label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sentence input,.sentence select{font:inherit;color:var(--navy);background:var(--white);border:0;border-bottom:2px solid var(--navy);border-radius:10px 10px 4px 4px;padding:2px 12px;margin-inline:4px;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:none}
+.sentence input::-webkit-outer-spin-button,.sentence input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sentence input:focus,.sentence select:focus{outline:2px solid var(--navy-2);outline-offset:2px}
+#ePrice{width:7.2ch}#eDown{width:3.2ch}#eRate{width:5ch}
+.result{display:grid;gap:6px}
+.result span{font-size:.95rem;color:var(--soft);font-weight:500}
+.result b{font-size:clamp(3rem,6vw,4.4rem);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.result small{font-size:.8rem;color:var(--soft)}
+.toolpills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.toolpills a{background:var(--white);border-radius:999px;padding:11px 18px;font-weight:600;font-size:.9rem;border:1px solid transparent}
+.toolpills a:hover{border-color:var(--navy)}
+
+/* 12 partner */
+.partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.partner .img{aspect-ratio:1/1;border-radius:var(--r-lg);--tone-a:#d7c6a6;--tone-b:#97794a}
+.partner .txt{display:grid;gap:22px}
+.plist2{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.plist2 li{display:flex;gap:16px}
+.plist2 i{width:40px;height:40px;border-radius:12px;background:var(--amber-wash);color:#a06d17;display:grid;place-items:center;flex-shrink:0}
+.plist2 i svg{width:20px;height:20px}
+.plist2 b{display:block;font-weight:600}
+.plist2 span{color:var(--soft);font-size:.95rem}
+
+/* 13 intel + faq */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.art{display:grid;gap:14px;align-content:start}
+.art .img{aspect-ratio:16/11}
+.art small{font-size:.82rem;font-weight:600;color:var(--navy-2)}
+.art h4{font-size:1.2rem;letter-spacing:-.015em;line-height:1.3}
+.art:hover h4{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:600;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);flex-shrink:0;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{padding-bottom:24px;color:var(--soft);max-width:68ch}
+
+/* 14 final + footer */
+.final{background:var(--navy);color:#fff;border-radius:var(--r-lg);padding:clamp(48px,8vw,96px) clamp(24px,6vw,72px);text-align:center;display:grid;gap:22px;justify-items:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-.035em;position:relative}
+.final p{color:#b9c7d8;font-size:1.12rem;max-width:46ch;position:relative}
+.final .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative}
+.final .phone{font-weight:600;color:#fff;user-select:all}
+.final .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.final svg.trail{position:absolute;inset:0;width:100%;height:100%}
+footer{margin-top:clamp(72px,9vw,120px);border-top:1px solid var(--line);font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:40px;padding-block:64px 48px}
+.fgrid h5{margin:0 0 16px;font-size:.92rem;font-weight:700}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--soft)}
+.fgrid a:hover{color:var(--ink)}
+.fgrid .about{display:grid;gap:16px;align-content:start;color:var(--soft)}
+.legal{border-top:1px solid var(--line);padding-block:28px 40px;display:grid;gap:12px;color:var(--soft);font-size:.8rem;line-height:1.65}
+.legal .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink);font-weight:500}
+
+/* responsive */
+@media (max-width:1060px){
+  .nav,.hdr .right .signin{display:none}
+  .burger{display:grid;place-items:center}
+  .goals{grid-template-columns:1fr 1fr}
+  .crew{grid-auto-columns:calc((100% - 48px)/3)}
+  .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fgrid .about{grid-column:1/-1}
+}
+@media (max-width:880px){
+  .hero .grid,.prog,.partner,.va{grid-template-columns:1fr}
+  .hero-vis{max-width:520px}
+  .plan{left:16px}
+  .prog{gap:36px}.prog .side{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .aud,.arts,.revs{grid-template-columns:1fr 1fr}
+  .revs .rv:last-child{grid-column:1/-1}
+  .stats{grid-template-columns:1fr 1fr;row-gap:36px}
+  .stat:nth-child(3){border-left:0}
+  .crew{grid-auto-columns:calc((100% - 24px)/2)}
+  .partner{gap:40px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .util{display:none}
+  .hdr .right .btn{display:none}
+  .goals,.steps,.aud,.arts,.revs,.checks{grid-template-columns:1fr}
+  .revs .rv:last-child{grid-column:auto}
+  .stats{grid-template-columns:1fr}
+  .stat+.stat{border-left:0;border-top:1px solid var(--line);padding-top:28px}
+  .crew{grid-auto-columns:80%}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .plan{width:calc(100% - 32px);bottom:16px}
+  .hero-vis .img{aspect-ratio:4/4.6}
+}
+</style>
+
+<!-- 01 · HEADER -->
+<div class="util"><div class="wrap"><span>NMLS #2108504 · Powered by Mpire Financial</span><span>Call (844) 845-TGMA</span></div></div>
+<header class="hdr rel" id="top">
+  <span class="note">01 · Header: sticky, Apply always visible</span>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Top Gun Mortgage Advisors home">
+      <svg viewBox="0 0 44 26" aria-hidden="true"><path d="M22 2 26 12 44 16 26 17 24 24 22 21 20 24 18 17 0 16 18 12Z" fill="currentColor"/><path d="M22 2 24 12 22 21 20 12Z" fill="#e0a33a"/></svg>
+      <span><b>Top Gun</b><small>MORTGAGE ADVISORS®</small></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#who">Buy</a><a href="#who">Refinance</a><a href="#va">VA loans</a><a href="#programs">Loan programs</a><a href="#crew">Our crew</a><a href="#intel">Learn</a></nav>
+    <div class="right">
+      <a class="signin" href="#top">Sign in</a>
+      <a class="btn btn-primary" href="#final">Apply now</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden><div class="wrap"><a href="#who">Buy</a><a href="#who">Refinance</a><a href="#va">VA loans</a><a href="#programs">Loan programs</a><a href="#crew">Our crew</a><a href="#intel">Learn</a><a class="btn btn-primary" href="#final">Apply now</a></div></div>
+</header>
+
+<main>
+<!-- 02 · HERO -->
+<section class="hero rel">
+  <span class="note">02 · Hero: headline, 2 CTAs, rating, photo with example plan card, 4 goal cards</span>
+  <div class="wrap">
+    <div class="grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Your mission is our mission</span>
+        <h1>Know your number before you shop.</h1>
+        <p class="lead">Apply in about 10 minutes. Your Mortgage Wingman sends a clear plan with your price range, payment and cash to close, usually within 4 hours.</p>
+        <div class="ctas"><a class="btn btn-primary" href="#final">Get my mortgage plan</a><a class="btn btn-line" href="#crew">Talk to a Wingman</a></div>
+        <div class="rating"><span class="stars" aria-label="4.9 out of 5">★★★★★</span><span><b>4.9</b> on Google · Closing in under 15 days on average</span></div>
+      </div>
+      <div class="hero-vis">
+        <div class="img"><span class="cap">Photo · family on the porch of their new home</span></div>
+        <svg class="contrail" viewBox="0 0 500 540" preserveAspectRatio="none" aria-hidden="true"><path d="M520 70 C 380 90, 300 160, 250 250 S 120 420, -20 470" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/></svg>
+        <span class="badge-time"><i></i>Plan ready in 3h 42m</span>
+        <div class="plan" aria-label="Example mortgage plan">
+          <div class="top"><span>Your Clear Mortgage Plan</span><span class="ok">Approved range</span></div>
+          <div style="display:grid;gap:4px"><small style="font-size:.8rem;color:var(--soft)">Price range</small><div class="big">$385K–$420K</div></div>
+          <dl><div><dt>Est. monthly payment</dt><dd>$2,640</dd></div><div><dt>Cash to close</dt><dd>$14,200</dd></div></dl>
+          <div class="bar"><i></i></div>
+          <span class="foot">Example plan · Step 2 of 4</span>
+        </div>
+      </div>
+    </div>
+    <div class="goals">
+      <a class="goal" href="#who"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><b>Buy a home</b><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="goal" href="#who"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><b>Refinance</b><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="goal" href="#va"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Use my VA benefit</b><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="goal" href="#who"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Invest in property</b><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · TRUST -->
+<section class="trust rel">
+  <span class="note">03 · Trust strip: real logos in final</span>
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 10h20zM4 11h16v10H4z"/></svg>Equal Housing Opportunity</span>
+    <span>NMLS Consumer Access</span>
+    <span>Certified Military Home Specialist®</span>
+    <span>Certified Mortgage Advisor®</span>
+    <span>★ Google Reviews</span>
+  </div>
+</section>
+
+<!-- 04 · FLIGHT PLAN -->
+<section class="rel" id="process">
+  <span class="note">04 · The Flight Plan: their CCMP → CMP process in 4 steps</span>
+  <div class="wrap">
+    <div class="panel">
+      <div class="head center"><span class="kicker">The Flight Plan</span><h2 class="h2">A clear plan from day one to closing day.</h2><p class="lead">You get a written plan before you shop, then a schedule you can see all the way to the keys.</p></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span class="t">About 10 minutes</span><h3>Apply online</h3><p>A secure application. Upload whatever documents you have.</p></div>
+        <div class="step"><span class="n">2</span><span class="t">Within 4 hours</span><h3>Get your plan</h3><p>Price range, monthly payment and cash to close, in writing.</p></div>
+        <div class="step"><span class="n">3</span><span class="t">Once docs are verified</span><h3>Shop with confidence</h3><p>Your plan is upgraded so sellers take your offer seriously.</p></div>
+        <div class="step"><span class="n">4</span><span class="t">Under 15 days average</span><h3>Close and get the keys</h3><p>Your Wingman updates you at every step to the closing table.</p></div>
+      </div>
+      <div class="ctas"><a class="btn btn-primary" href="#final">Start my plan</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · AUDIENCES -->
+<section class="sec rel" id="who">
+  <span class="note">05 · Audience cards: each links to its own landing page (SEO)</span>
+  <div class="wrap">
+    <div class="head center"><h2 class="h2">Home loans for every mission.</h2><p class="lead">Tell us where you're headed. We'll match you with the right loan and the right Wingman.</p></div>
+    <div class="aud">
+      <a class="acard" href="#programs"><div class="img" style="--tone-a:#c8d7e6;--tone-b:#7f9cbb"><span class="cap">Photo · first-time buyers with keys</span></div><h3>First-time buyers</h3><p>Low down payment options and a plain-English plan.</p><span class="link">Get started</span></a>
+      <a class="acard" href="#va"><div class="img" style="--tone-a:#c3d1c6;--tone-b:#6d8a74"><span class="cap">Photo · service member and family</span></div><h3>Veterans and military</h3><p>$0 down VA loans from Certified Military Home Specialists.</p><span class="link">Use your benefit</span></a>
+      <a class="acard" href="#programs"><div class="img" style="--tone-a:#ddd0bd;--tone-b:#a48b67"><span class="cap">Photo · rental property exterior</span></div><h3>Real estate investors</h3><p>DSCR, fix-and-flip and bridge loans that move at your speed.</p><span class="link">Grow your portfolio</span></a>
+      <a class="acard" href="#programs"><div class="img" style="--tone-a:#d3cde0;--tone-b:#8d82a6"><span class="cap">Photo · business owner at work</span></div><h3>Self-employed</h3><p>Qualify with bank statements, 1099s or a P&amp;L.</p><span class="link">See your options</span></a>
+      <a class="acard" href="#programs"><div class="img" style="--tone-a:#c6dcdc;--tone-b:#6f9a9c"><span class="cap">Photo · physician off duty</span></div><h3>Medical professionals</h3><p>Doctor loans up to 100% financing with no PMI.*</p><span class="link">Physician programs</span></a>
+      <a class="acard" href="#programs"><div class="img" style="--tone-a:#e0d6c4;--tone-b:#ad9671"><span class="cap">Photo · homeowners in their kitchen</span></div><h3>Homeowners</h3><p>Lower your payment or put your equity to work.</p><span class="link">Refinance or HELOC</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · PROGRAMS -->
+<section class="rel" id="programs">
+  <span class="note">06 · Loan programs: 3 tabs replace the 70-line list</span>
+  <div class="wrap prog">
+    <div class="side">
+      <div class="sixty">60<span>+</span></div>
+      <h2 class="h2">Loan programs under one roof.</h2>
+      <p class="lead">From a first FHA loan to a 5-unit commercial deal. If a bank told you no, ask us.</p>
+      <a class="link" href="#programs">See all loan programs</a>
+    </div>
+    <div style="min-width:0">
+      <div class="pills" role="tablist" aria-label="Program category">
+        <button role="tab" aria-selected="true" data-tab="core">Everyday loans</button>
+        <button role="tab" aria-selected="false" data-tab="strat">Flexible income</button>
+        <button role="tab" aria-selected="false" data-tab="spec">Investor &amp; specialty</button>
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · VA -->
+<section class="sec rel" id="va">
+  <span class="note">07 · VA spotlight: the one dark panel; names their certified military specialists</span>
+  <div class="wrap">
+    <div class="va">
+      <div class="txt">
+        <span class="kicker">VA home loans</span>
+        <h2 class="h2">You served. We've got your six.</h2>
+        <p class="lead">Your VA benefit is one of the strongest home loans there is. We help you use all of it, from your first purchase to your next PCS move.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>$0 down on eligible purchases</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>No monthly mortgage insurance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>Streamlined VA refinance (IRRRL)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>Restore your entitlement and buy again</li>
+        </ul>
+        <div class="ctas"><a class="btn btn-amber" href="#final">Check my VA eligibility</a><a class="btn btn-ghost" href="#intel" style="border:1.5px solid rgba(255,255,255,.3)">VA loan guide</a></div>
+      </div>
+      <div class="rel">
+        <div class="img"><span class="cap" style="top:16px;bottom:auto">Photo · veteran family at home</span></div>
+        <div class="spec"><span class="avs"><span>JC</span><span>RB</span></span><div><b>Certified Military Home Specialists®</b><small>John Crivea II and Robert Balding</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · STATS -->
+<section class="rel" id="stats">
+  <span class="note">08 · Stats: 4th number needs the client's real figure</span>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span class="v">&lt;15<small> days</small></span><p>Average time to close</p></div>
+      <div class="stat"><span class="v">4<small> hrs</small></span><p>To your mortgage plan</p></div>
+      <div class="stat"><span class="v">60+</span><p>Loan programs</p></div>
+      <div class="stat"><span class="v">1,200+</span><p>Families funded (placeholder)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · CREW -->
+<section class="sec rel" id="crew">
+  <span class="note">09 · Meet the crew: matching headshots needed; each links to a bio page</span>
+  <div class="wrap">
+    <div class="row-head">
+      <div class="head"><h2 class="h2">Meet your Wingmen.</h2><p class="lead">Real people who answer the phone. From application to closing, we've got your six.</p></div>
+      <div class="arrows"><button id="crewPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="crewNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="crew" id="crewRow"></div>
+  </div>
+</section>
+
+<!-- 10 · REVIEWS -->
+<section class="rel" id="reviews">
+  <span class="note">10 · Reviews: sample copy; pull live Google reviews</span>
+  <div class="wrap">
+    <div class="head center"><h2 class="h2">Mission accomplished.</h2><div class="rev-score"><span class="stars">★★★★★</span><span><b>4.9</b> average from Google reviews</span></div></div>
+    <div class="revs">
+      <div class="rv"><blockquote>"We had our plan the same afternoon we applied. When we found the house, we knew exactly what to offer. Closed in 13 days."</blockquote><div class="by"><i>DM</i><div><b>Dana M.</b><small>VA purchase · US Army</small></div></div></div>
+      <div class="rv"><blockquote>"Two banks turned me down because I'm self-employed. Our Wingman used my bank statements and got it done."</blockquote><div class="by"><i>TR</i><div><b>Tyler R.</b><small>Bank statement loan</small></div></div></div>
+      <div class="rv"><blockquote>"I send all my buyers to Top Gun now. Their plan makes my offers stronger, and they actually pick up the phone."</blockquote><div class="by"><i>KS</i><div><b>Kim S.</b><small>Realtor partner</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · TOOLS -->
+<section class="sec rel" id="tools">
+  <span class="note">11 · Tools: fill-in-the-blank payment estimator + links to calculator pages</span>
+  <div class="wrap">
+    <div class="est">
+      <span class="kicker">Run the numbers</span>
+      <form class="sentence" id="est" novalidate>
+        I'm looking at a
+        <label for="ePrice">Home price</label>$<input id="ePrice" type="number" inputmode="numeric" value="425000" step="5000" min="50000">
+        home, putting
+        <label for="eDown">Down payment percent</label><input id="eDown" type="number" inputmode="decimal" value="10" min="0" max="80">% down
+        at <label for="eRate">Interest rate</label><input id="eRate" type="number" inputmode="decimal" value="6.375" step="0.125" min="1" max="15">% on a
+        <label for="eTerm">Loan term</label><select id="eTerm"><option value="30">30-year</option><option value="15">15-year</option></select> loan.
+      </form>
+      <div class="result" aria-live="polite"><span>Estimated monthly payment</span><b id="ePay">$0</b><small id="eBreak">Principal and interest, plus estimated taxes and insurance. Illustration only, not a loan offer.</small></div>
+      <a class="btn btn-primary" href="#final">Turn this into a real plan</a>
+      <div class="toolpills"><a href="#tools">Affordability calculator</a><a href="#tools">VA loan calculator</a><a href="#tools">Refinance savings</a><a href="#tools">DSCR calculator</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · PARTNER -->
+<section class="rel" id="partners">
+  <span class="note">12 · Realtor partner band: referral partners drive broker volume</span>
+  <div class="wrap partner">
+    <div class="img"><span class="cap">Photo · agent handing keys to buyers</span></div>
+    <div class="txt">
+      <span class="kicker">For real estate agents</span>
+      <h2 class="h2">Win more offers with a Wingman on your deal.</h2>
+      <ul class="plist2">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Buyers with a verified plan</b><span>Not a soft pre-qual. Sellers can see the numbers hold.</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Under 15 days to close</b><span>Average from submission to clear to close.</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>You hear it first</b><span>Milestone updates to you and your buyer.</span></div></li>
+      </ul>
+      <a class="btn btn-primary" href="#final" style="justify-self:start">Partner with us</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · INTEL + FAQ -->
+<section class="sec rel" id="intel">
+  <span class="note">13 · Articles (SEO) + FAQ with FAQPage schema</span>
+  <div class="wrap">
+    <div class="row-head"><div class="head"><h2 class="h2">Mission briefings.</h2></div><a class="link" href="#intel">All articles</a></div>
+    <div class="arts">
+      <a class="art" href="#intel"><div class="img" style="--tone-a:#c3d1c6;--tone-b:#6d8a74"></div><small>VA loans</small><h4>VA loan vs. conventional: which saves you more in 2026?</h4></a>
+      <a class="art" href="#intel"><div class="img" style="--tone-a:#ddd0bd;--tone-b:#a48b67"></div><small>Investing</small><h4>DSCR loans: how to qualify on rental income</h4></a>
+      <a class="art" href="#intel"><div class="img" style="--tone-a:#c8d7e6;--tone-b:#7f9cbb"></div><small>Buying</small><h4>What's inside your Clear Mortgage Plan</h4></a>
+    </div>
+    <div class="faq" id="faq" style="margin-top:110px">
+      <div class="head center"><h2 class="h2">Questions, answered.</h2></div>
+      <details><summary>What is a Clear Mortgage Plan?</summary><p>After you apply, we send a Contingent Clear Mortgage Plan (CCMP) with your price range, estimated payment and cash to close, usually within 4 hours. Once your documents are reviewed and accepted, it becomes a Clear Mortgage Plan (CMP) you can shop and make offers with.</p></details>
+      <details><summary>How fast can I close?</summary><p>Our average from submission to clear to close is under 15 days. Your timeline depends on the loan type, appraisal and contract.</p></details>
+      <details><summary>Can I buy with $0 down using my VA benefit?</summary><p>Eligible veterans, active-duty service members and some surviving spouses can buy with $0 down and no monthly mortgage insurance. Our Certified Military Home Specialists can confirm your entitlement.</p></details>
+      <details><summary>I'm self-employed. Can I still qualify?</summary><p>Yes. We offer bank statement, 1099-only and P&amp;L programs that look at how your business actually earns.</p></details>
+      <details><summary>Who is Top Gun Mortgage Advisors?</summary><p>We're a crew of mortgage advisors powered by Mpire Financial, NMLS #2108504, with access to 60+ loan programs for buying, refinancing and investing.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · FINAL CTA -->
+<section class="rel" id="final">
+  <span class="note">14 · Final CTA + footer with full compliance</span>
+  <div class="wrap">
+    <div class="final">
+      <svg class="trail" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 250 300, 420 120, 1020 60" fill="none" stroke="rgba(224,163,58,.5)" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/></svg>
+      <h2>Ready for wheels up?</h2>
+      <p>Apply in about 10 minutes and have your mortgage plan within 4 hours.</p>
+      <div class="ctas"><a class="btn btn-amber" href="#top">Apply now</a><a class="btn btn-ghost" href="#crew" style="border:1.5px solid rgba(255,255,255,.3)">Choose a Wingman</a></div>
+      <p style="font-size:.95rem">Or call <span class="phone">(844) 845-TGMA</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about">
+        <a class="logo" href="#top" aria-label="Top Gun Mortgage Advisors home"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M22 2 26 12 44 16 26 17 24 24 22 21 20 24 18 17 0 16 18 12Z" fill="currentColor"/><path d="M22 2 24 12 22 21 20 12Z" fill="#e0a33a"/></svg><span><b>Top Gun</b><small>MORTGAGE ADVISORS®</small></span></a>
+        <p>Your mission is our mission.</p>
+        <p>(844) 845-TGMA<br>[Office address · hours]</p>
+      </div>
+      <div><h5>Buy</h5><ul><li><a href="#who">First-time buyers</a></li><li><a href="#va">VA loans</a></li><li><a href="#programs">FHA and USDA</a></li><li><a href="#programs">Doctor loans</a></li></ul></div>
+      <div><h5>Refinance</h5><ul><li><a href="#programs">Rate and term</a></li><li><a href="#programs">Cash-out</a></li><li><a href="#programs">HELOC</a></li><li><a href="#programs">Reverse mortgage</a></li></ul></div>
+      <div><h5>Invest</h5><ul><li><a href="#programs">DSCR loans</a></li><li><a href="#programs">Fix and flip</a></li><li><a href="#programs">Construction</a></li><li><a href="#programs">Commercial</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#crew">Our crew</a></li><li><a href="#partners">For agents</a></li><li><a href="#intel">Learn</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <div class="row"><span>Equal Housing Opportunity · NMLS #2108504</span><span>Privacy · Licensing · Terms · Accessibility · NMLS Consumer Access</span></div>
+      <p>Top Gun Mortgage Advisors® is powered by Mpire Financial, NMLS #2108504. [Licensed states and full disclosure from Mpire Financial.] This is not a commitment to lend. Programs, rates and terms are subject to change and to underwriting approval. Not all borrowers will qualify. *Doctor loans are limited to qualifying professional designations.</p>
+      <p>© 2026 Top Gun Mortgage Advisors®</p>
+    </div>
+  </div>
+</footer>
+
+<button class="notes-toggle" id="notesBtn" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Section notes</button>
+
+<script>
+(function(){
+  var root=document.documentElement,$=function(id){return document.getElementById(id)};
+  $('notesBtn').addEventListener('click',function(){this.setAttribute('aria-pressed',root.classList.toggle('show-notes'))});
+
+  var bg=$('burger'),mn=$('mnav');
+  bg.addEventListener('click',function(){var o=mn.hidden;mn.hidden=!o;bg.setAttribute('aria-expanded',o)});
+  mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.hidden=true;bg.setAttribute('aria-expanded',false)}});
+
+  var arrow='<span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  var P={
+    core:[['Conventional','Fixed and adjustable loans from 3% down.'],['VA home loan','$0 down and no PMI for eligible veterans.'],['FHA','Flexible credit with 3.5% down.'],['USDA','$0 down in eligible rural areas.'],['Down payment assistance','Programs that help cover your down payment.'],['HELOC and home equity','Tap your equity with a line or a fixed loan.']],
+    strat:[['Doctor loans','Up to 100% financing with no PMI for qualifying professionals.*'],['Bank statement','Qualify on 12 or 24 months of deposits.'],['1099 income','No tax returns needed.'],['Buy before you sell','Buy your next home before the current one sells.'],['ITIN loans','Home financing for borrowers with an ITIN.'],['Foreign nationals','U.S. property financing for non-residents.']],
+    spec:[['DSCR','Qualify on the property\'s rental income, long- or short-term.'],['Fix and flip','Short-term financing to buy, renovate and resell.'],['Construction','One-time close and ground-up construction.'],['Commercial','5 to 8 units, larger commercial and hotels.'],['Bridge loans','Short-term capital between properties.'],['Jumbo and super jumbo','Financing above conforming limits.']]
+  };
+  var pl=$('plist'),tb=document.querySelectorAll('.pills button');
+  function render(k){pl.innerHTML=P[k].map(function(p){return '<a class="prow" href="#programs"><div><b>'+p[0]+'</b><p>'+p[1]+'</p></div>'+arrow+'</a>'}).join('')}
+  tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){x.setAttribute('aria-selected',x===b)});render(b.dataset.tab)})});
+  render('core');
+
+  var C=[['John Crivea II','Partner · NMLS 302000',['CMA®','CMHS®'],'#c8d4e2,#7d93ad'],['Robert Balding','Partner · NMLS 2370200',['CMHS®'],'#c9d5cc,#7b9283'],['Alexandra Klein','Partner · NMLS 1988317',[],'#d6d0de,#9489a6'],['Diane Yates','Partner · NMLS 319855',['CSLE™'],'#e0d7c8,#a99677'],['Amaylia Aiken','Wingman · NMLS 2068075',[],'#c9d6e2,#8099b3'],['Monica Armatrading','Wingman · NMLS 2595578',[],'#d4d9c8,#929a78'],['Crystal McCaster','Wingman · NMLS 2730656',[],'#dfd0d2,#a68a8f'],['Khalia Cross','Wingman · NMLS 2579695',[],'#c8d9dc,#7f9ea4'],['John Ortiz','Wingman · NMLS 2507870',[],'#d1d1dc,#8c8ca3'],['LaVena Crivea','Client care',[],'#ddd6c9,#a2957b']];
+  var cr=$('crewRow');
+  cr.innerHTML=C.map(function(m){var t=m[3].split(',');return '<a class="mem" href="#crew"><div class="img" style="--tone-a:'+t[0]+';--tone-b:'+t[1]+'"><span class="cap">Headshot</span></div><h4>'+m[0]+'</h4><p>'+m[1]+'</p>'+(m[2].length?'<div>'+m[2].map(function(c){return '<span class="tag">'+c+'</span>'}).join('')+'</div>':'')+'</a>'}).join('');
+  function step(d){var m=cr.querySelector('.mem');cr.scrollBy({left:d*((m?m.getBoundingClientRect().width:280)+24),behavior:'smooth'})}
+  $('crewPrev').addEventListener('click',function(){step(-1)});$('crewNext').addEventListener('click',function(){step(1)});
+
+  var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  function calc(){
+    var price=Math.max(0,+$('ePrice').value||0),down=Math.min(100,Math.max(0,+$('eDown').value||0)),rate=Math.max(0,+$('eRate').value||0),yrs=+$('eTerm').value||30;
+    var loan=price*(1-down/100),r=rate/100/12,n=yrs*12,pi=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n,ti=price*.011/12+Math.max(90,price*.0035/12);
+    $('ePay').textContent=usd.format(pi+ti)+'/mo';
+  }
+  $('est').addEventListener('input',calc);$('est').addEventListener('submit',function(e){e.preventDefault()});calc();
+})();
+</script>
+
+</body></html>

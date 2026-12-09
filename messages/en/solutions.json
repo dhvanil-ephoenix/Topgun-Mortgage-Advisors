@@ -1,0 +1,350 @@
+{
+  "Solutions": {
+    "metaTitle": "Loan solutions & loan finder",
+    "metaDescription": "Explore 50+ purchase and refinance programs from Top Gun Mortgage Advisors®: VA, FHA, conventional, jumbo, DSCR, bank statement, ITIN, construction, commercial and more.",
+    "title": "Targeting solutions for purchase and/or refinance",
+    "body": "Answer five quick questions and we'll narrow 50+ programs to the ones that could fit your mission. Or browse every program below.",
+    "browseTitle": "Every program",
+    "browseBody": "Filter by what you need. Each program is reviewed with your Wingman before you apply.",
+    "filterLabel": "Filter programs",
+    "all": "All",
+    "results": {
+      "zero": "No programs match",
+      "one": "# program",
+      "other": "# programs"
+    },
+    "empty": "No programs match this filter. Your Wingman can still help: call (844) 845-TGMA.",
+    "clear": "Clear filter",
+    "showMore": "Show all {count} programs",
+    "talk": "Talk to your Wingman",
+    "talkBody": "Not sure which fits? Your Mortgage Wingman will build your CCMP and compare options with you.",
+    "categoryBadge": "{category}",
+    "subItemOf": "Part of {parent}",
+    "doctorFootnote": "*Doctor Loans. At least one borrower whose income is being used to qualify must be one of the following eligible professional designations: MD, DO, DDS, DMD, MD/DO, PharmD, VMD, DPM, CRNA. Programs, terms, rates, and eligibility are subject to lender guidelines, underwriting approval, and applicable federal and state regulations. Not all borrowers will qualify. Loan features including 100% financing, student loan treatment, and projected income eligibility are available only for qualified medical professionals and may vary by credit profile, loan structure, and property type. This is not a commitment to lend.",
+    "disclaimer": "Programs, terms, rates and eligibility are subject to lender guidelines and underwriting approval. Not all borrowers will qualify. This is not a commitment to lend.",
+    "call": "Call (844) 845-TGMA",
+    "nextCategory": "Next category"
+  },
+  "Categories": {
+    "core": {
+      "title": "Core Financial Solutions",
+      "short": "Core",
+      "body": "Conventional, government-backed and home equity loans: the foundation for most buyers and homeowners.",
+      "metaDescription": "Conventional, VA, FHA, USDA, renovation, down payment assistance, HELOC, reverse mortgage, jumbo, DACA and manufactured home loans."
+    },
+    "strategic": {
+      "title": "Strategic Financial Solutions",
+      "short": "Strategic",
+      "body": "Flexible ways to qualify for self-employed borrowers, professionals, investors and non-citizens.",
+      "metaDescription": "Doctor loans, asset utilization, interest only, bank statement, P&L, 1099, bridge, 40-year, DSCR, foreign national, ITIN and SBA loans."
+    },
+    "specialty": {
+      "title": "Specialty Financial Solutions",
+      "short": "Specialty",
+      "body": "Investor, construction, commercial and unconventional financing for missions off the standard flight path.",
+      "metaDescription": "Fix and flip, DSCR, hard money, condotel, no income, construction, commercial, hotel, cannabis, international and home equity agreement financing."
+    }
+  },
+  "Tags": {
+    "buy": "Buy a home",
+    "refinance": "Refinance",
+    "cash-out": "Cash out",
+    "low-down": "Low down payment",
+    "military": "Military",
+    "investor": "Investor",
+    "self-employed": "Self-employed",
+    "non-citizen": "Non-citizen",
+    "unique-property": "Unique property",
+    "commercial": "Business & commercial"
+  },
+  "Quiz": {
+    "start": "Start the loan finder",
+    "intro": "{total} quick questions",
+    "progress": "Question {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "seeResults": "See my programs",
+    "restart": "Start over",
+    "resultsTitle": {
+      "zero": "Let's talk it through",
+      "one": "# program could fit",
+      "other": "# programs could fit"
+    },
+    "resultsBody": "Based on your answers, these programs could be options. Your Wingman will confirm what's best in your CCMP.",
+    "resultsEmpty": "Your mission is unique. Call us and a Wingman will find the right program.",
+    "showAll": "Browse every program",
+    "questions": {
+      "goal": {
+        "title": "What's the mission?",
+        "options": {
+          "buy": "Buy a home",
+          "refinance": "Refinance my loan",
+          "cash-out": "Take cash out",
+          "investor": "Invest in real estate"
+        }
+      },
+      "military": {
+        "title": "Have you served?",
+        "help": "Veterans, active duty and eligible surviving spouses.",
+        "options": {
+          "yes": "Yes",
+          "no": "No"
+        }
+      },
+      "income": {
+        "title": "How do you earn?",
+        "options": {
+          "w2": "W-2 paycheck",
+          "self-employed": "Self-employed or 1099",
+          "assets": "Assets or limited income"
+        }
+      },
+      "residency": {
+        "title": "Your residency status?",
+        "options": {
+          "citizen": "U.S. citizen",
+          "permanent": "Permanent resident",
+          "other": "Visa, ITIN, DACA or foreign national"
+        }
+      },
+      "property": {
+        "title": "What kind of property?",
+        "options": {
+          "standard": "A standard home or condo",
+          "unique": "Manufactured, modular, condotel or new build",
+          "commercial": "Commercial or business property"
+        }
+      }
+    }
+  },
+  "Programs": {
+    "doctor": {
+      "name": "Doctor Loans",
+      "body": "Up to 100% financing with no PMI for qualified medical professionals."
+    },
+    "conventional": {
+      "name": "Conventional / Conforming",
+      "body": "Loans that meet Fannie Mae and Freddie Mac guidelines. Typically require decent credit and steady income."
+    },
+    "va": {
+      "name": "VA Home Loan Benefit",
+      "body": "No down payment. No monthly mortgage insurance. For eligible Veterans, Active Duty, and surviving spouses."
+    },
+    "fha": {
+      "name": "FHA-Insured 203(b)",
+      "body": "Low down payment and flexible guidelines. Designed for first-time buyers and those with limited credit."
+    },
+    "usda": {
+      "name": "USDA Rural Development",
+      "body": "Zero-down loan program for qualifying rural properties. Income and location limits apply."
+    },
+    "renovation": {
+      "name": "Renovation – (Conv & All Govies)",
+      "body": "Finance the purchase and repairs in a single loan. Available under FHA, VA, USDA, and Conventional programs."
+    },
+    "down-payment-assistance": {
+      "name": "Down Payment Assistance",
+      "body": "Programs that help cover down payment or closing costs. Options vary by location and buyer profile."
+    },
+    "heloc": {
+      "name": "HELOC",
+      "body": "Home Equity Line of Credit. Access equity as needed, similar to a credit card — with interest-only payments during the draw period."
+    },
+    "heloan": {
+      "name": "HELOAN",
+      "body": "Home Equity Loan. Fixed second mortgage that provides a lump sum with predictable monthly payments."
+    },
+    "reverse-cashflow": {
+      "name": "Reverse Mortgage – Cashflow Support",
+      "body": "Eliminate monthly payments and receive cash from home equity. For homeowners age 62 or older."
+    },
+    "reverse-purchase": {
+      "name": "Reverse Mortgage – Home Purchase",
+      "body": "Buy a new home using a reverse mortgage with no monthly payments required."
+    },
+    "permanent-resident": {
+      "name": "Permanent Resident",
+      "body": "Eligible Green Card holders can qualify for most mortgage programs, including Conventional, FHA, and VA (if eligible)."
+    },
+    "high-balance": {
+      "name": "High Balance Counties",
+      "body": "Higher loan limits available in certain high-cost areas. Helps you stay in budget where prices run higher."
+    },
+    "jumbo": {
+      "name": "Jumbo Loans",
+      "body": "For homes that exceed conforming loan limits. Often used for primary, vacation, or investment properties in high-price areas."
+    },
+    "super-jumbo": {
+      "name": "Super Jumbo",
+      "body": "High-value financing beyond Jumbo limits. May offer flexible terms for high-net-worth borrowers."
+    },
+    "daca": {
+      "name": "DACA / Dreamer Loans",
+      "body": "Available through select lenders for borrowers under the Deferred Action for Childhood Arrivals program. FHA and conventional options may apply."
+    },
+    "modular": {
+      "name": "Modular Homes (off-frame)",
+      "body": "Factory-built homes delivered and installed on a permanent foundation. Treated similarly to site-built homes for financing."
+    },
+    "manufactured": {
+      "name": "Manufactured / Mobile (on-frame)",
+      "body": "Homes built on a permanent chassis. May qualify under FHA, VA, or conventional if foundation and title conditions are met."
+    },
+    "chattel": {
+      "name": "Chattel (Mobile Home Only)",
+      "body": "Personal property loan for mobile homes not attached to land. Often used in parks or leasehold communities."
+    },
+    "asset-utilization": {
+      "name": "Asset Utilization",
+      "body": "Use your assets — not just your income — to qualify. This option considers liquid assets to help you meet mortgage guidelines."
+    },
+    "interest-only": {
+      "name": "Interest Only",
+      "body": "Make lower monthly payments for a set period by paying only the interest. Ideal for those with fluctuating income or short-term plans."
+    },
+    "self-employed": {
+      "name": "Self-Employed Options",
+      "body": "Designed for entrepreneurs and small business owners. Flexible ways to verify income using real business documentation."
+    },
+    "bank-statement": {
+      "name": "Bank Statement Options",
+      "body": "Qualify using 12 to 24 months of bank deposits instead of tax returns. A strong choice for self-employed borrowers."
+    },
+    "pl-cpa": {
+      "name": "P&L Statement CPA Prepared",
+      "body": "A CPA-generated Profit & Loss Statement can be used to show business income for self-employed clients needing alternate proof."
+    },
+    "pl-owner": {
+      "name": "P&L Statement Owner Prepared",
+      "body": "Business owners without a CPA can still qualify using a self-prepared P&L. Additional conditions may apply."
+    },
+    "income-1099": {
+      "name": "1099 Income Only (no 1040s)",
+      "body": "Skip the full tax return. Use 1099 income directly to qualify, ideal for contract workers and gig economy professionals."
+    },
+    "income-1099-to-w2": {
+      "name": "recent 1099 to W2",
+      "body": "Just switched to a W2 role? We may be able to blend your recent 1099 history to help you qualify."
+    },
+    "income-w2-to-1099": {
+      "name": "recent W2 to 1099",
+      "body": "Made the leap to self-employed? We have options that consider your W2 history and current 1099 earnings."
+    },
+    "bbys": {
+      "name": "BBYS (Buy Before You Sell)",
+      "body": "Buy your next home without waiting to sell the current one. Helps bridge the gap for move-up buyers."
+    },
+    "bridge-strategic": {
+      "name": "Bridge Loans",
+      "body": "A short-term loan to tap equity from your current home, allowing you to purchase a new home before selling."
+    },
+    "forty-year": {
+      "name": "40-Year Mortgage",
+      "body": "Stretch your payments over 40 years to reduce monthly costs. Great for long-term cash flow planning."
+    },
+    "dscr-strategic": {
+      "name": "DSCR (Debt Service Coverage Ratio)",
+      "body": "Investor loan based on rental income vs mortgage payment. No personal income docs required."
+    },
+    "foreign-nationals": {
+      "name": "Foreign Nationals",
+      "body": "Buy property in the U.S. as a non-citizen without U.S. credit. Valid passport and visa typically required."
+    },
+    "non-permanent-residents": {
+      "name": "Non-Permanent Residents",
+      "body": "Home financing for those living in the U.S. on valid non-permanent visas. Eligibility depends on visa type and documentation."
+    },
+    "itin": {
+      "name": "ITIN Loan Options",
+      "body": "No Social Security Number? No problem. We offer financing based on your Individual Taxpayer Identification Number (ITIN)."
+    },
+    "balloon-conversion": {
+      "name": "Balloon Note Conversion",
+      "body": "If your current loan has a balloon payment, we may be able to refinance or restructure it into a long-term solution."
+    },
+    "sba": {
+      "name": "SBA Real Estate Loans",
+      "body": "Small Business Administration-backed loans for owner-occupied commercial property acquisition or refinance."
+    },
+    "portfolio": {
+      "name": "Portfolio Loans",
+      "body": "Flexible loan options held by the lender instead of sold on the secondary market. Ideal for unique properties or borrowers."
+    },
+    "fix-and-flip": {
+      "name": "Investor Fix and Flip",
+      "body": "Short-term financing for investors buying distressed property to renovate and resell quickly. Quick closes and flexible terms."
+    },
+    "dscr": {
+      "name": "DSCR (Debt Service Coverage Ratio)",
+      "body": "Rental income-focused qualification. Great for long-term real estate investors — no personal income docs required."
+    },
+    "dscr-ltr": {
+      "name": "LTR (Long Term Rental)",
+      "body": "Use expected monthly rental income to qualify. Designed for traditional 12-month or longer rental contracts."
+    },
+    "dscr-str": {
+      "name": "STR (Short Term Rental)",
+      "body": "Use vacation rental income (Airbnb, VRBO, etc.) to qualify. Based on documented income from short-term stays."
+    },
+    "dscr-no-ratio": {
+      "name": "DSCR NO RATIO",
+      "body": "No minimum DSCR required. Loan based solely on rental property value and borrower qualifications. Minimal documentation."
+    },
+    "hard-money": {
+      "name": "Hard Money",
+      "body": "Private lender financing for fast acquisitions or unconventional scenarios. Flexible structure — often asset-based."
+    },
+    "condotel": {
+      "name": "Condotel",
+      "body": "Financing for individually owned units in condo-hotel buildings. Often ineligible for traditional conforming loans."
+    },
+    "no-income": {
+      "name": "No Income",
+      "body": "Qualify based on asset strength or equity position — no income documentation required. High down payment often needed."
+    },
+    "bridge": {
+      "name": "Bridge Loan",
+      "body": "Short-term financing to bridge the gap between buying a new home and selling your current one. Equity-driven solution."
+    },
+    "one-time-close": {
+      "name": "One-Time Close Construction (OTC)",
+      "body": "Build your home with a single loan that converts to permanent financing after construction is complete."
+    },
+    "ground-up": {
+      "name": "Ground Up Construction (GUC)",
+      "body": "Financing for building a home from scratch — from land purchase to full construction completion."
+    },
+    "commercial": {
+      "name": "Commercial Loans",
+      "body": "Customized financing solutions for income-generating property — from multi-unit buildings to hotels."
+    },
+    "commercial-small": {
+      "name": "Small Commercial 5–8 unit",
+      "body": "Focused on smaller multi-family or mixed-use properties with flexible documentation and loan terms."
+    },
+    "commercial-large": {
+      "name": "Large Commercial",
+      "body": "Structured funding for retail, office, industrial, or large multi-family properties. Often customized case-by-case."
+    },
+    "hotel": {
+      "name": "Hotel Financing",
+      "body": "Financing for acquisition, refinance, or renovation of hotel properties. Franchise and boutique options available."
+    },
+    "cannabis": {
+      "name": "Cannabis Loan",
+      "body": "Specialized loans for licensed cannabis businesses — including dispensaries, growers, and processors."
+    },
+    "international": {
+      "name": "International Lending",
+      "body": "Financing for U.S. real estate purchases by international buyers or for properties located overseas."
+    },
+    "tech-funding": {
+      "name": "Tech Funding",
+      "body": "Bridge or startup capital for tech entrepreneurs secured by equity or high-potential property."
+    },
+    "home-equity-agreement": {
+      "name": "Home Equity Agreement",
+      "body": "Access your home's equity without taking on debt. Repayment occurs when you sell, refinance, or at term."
+    }
+  }
+}

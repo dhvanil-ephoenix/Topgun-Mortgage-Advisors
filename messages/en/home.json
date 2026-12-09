@@ -1,0 +1,440 @@
+{
+  "Hero": {
+    "eyebrow": "Top Gun Mortgage Advisors®",
+    "titleLine1": "Your Mission",
+    "titleLine2": "is Our Mission",
+    "body": "Visit the Apply Online link to select Your Mortgage Wingman to help your real estate dreams take flight!",
+    "ctaPrimary": "Choose your Wingman",
+    "ctaSecondary": "Call (844) 845-TGMA",
+    "posterAlt": "The TGMA mission machine: five stations of the mortgage process on one platform.",
+    "captions": {
+      "codes": {
+        "apply": "APL",
+        "ccmp": "CCMP",
+        "review": "REV",
+        "cmp": "CMP",
+        "close": "CTC"
+      },
+      "timing": {
+        "apply": "Hour 0",
+        "ccmp": "≤ 4 hrs",
+        "review": "Docs in",
+        "cmp": "Docs accepted",
+        "close": "< 15 days"
+      }
+    }
+  },
+  "Proof": {
+    "label": "Mission stats",
+    "ccmpValue": "4 hrs",
+    "ccmpLabel": "To schedule your CCMP",
+    "closeValue": "<15 days",
+    "closeLabel": "Average to clear to close",
+    "programsValue": "50+",
+    "programsLabel": "Loan programs",
+    "statesValue": "14",
+    "statesLabel": "States licensed"
+  },
+  "CrewIntro": {
+    "title": "We've got your six",
+    "body": "Our crew is built to support your mission — each member brings years of experience, sharp precision, and a servant's heart. From application to closing, we've got your six. With a proven process, elite communication, and strategic thinking, we're here to help you succeed — whether you're buying your first home or building a real estate portfolio.",
+    "photoAlt": "The Top Gun Mortgage Advisors® team",
+    "cta": "Meet the crew",
+    "squadron": "With nearly a century of collective mortgage experience, we partner with a diverse fleet of almost 100 underwriting companies, so every mission gets the optimal mortgage for its situation."
+  },
+  "Mission": {
+    "title": "Process-powered, client-focused",
+    "lead": "At Top Gun Mortgage Advisors®, we don't just quote rates — we provide clarity.",
+    "ccmpTitle": "Contingent Clear Mortgage Plan (CCMP)",
+    "ccmpBody": "Every client with a credit application receives a Contingent Clear Mortgage Plan (CCMP) tailored to their specific financial goals, including price range, monthly payment, and estimated funds needed to close based on their application. Our goal is to schedule a CCMP within 4 hours of their credit application, based on whatever docs they were able to upload for a Mortgage Wingman to review.",
+    "cmpTitle": "Clear Mortgage Plan (CMP)",
+    "cmpBody": "For those with all documents submitted, reviewed and accepted, we take it a step further with a Clear Mortgage Plan (CMP) — zeroing in on your financial home targets, so you can search for your perfect home, and engage in a Contract to Purchase or refinance for your purpose, with confidence while avoiding surprises.",
+    "closing": "Whether you're a first-time buyer, a real estate investor, or a partner in the transaction, you'll have confidence in the CMP. With our fast turn times from submission to clear to close (<15 day average), you'll know what it's like to have a Mortgage Wingman working for your mission success.",
+    "images": {
+      "center": "A house key, a model home and a calculator on a dark desk",
+      "a": "Hands signing mortgage documents",
+      "b": "Reviewing paperwork with a calculator",
+      "c": "A house key held in front of a calculator",
+      "d": "Writing up a mortgage plan"
+    }
+  },
+  "Process": {
+    "title": "Flight path to closing",
+    "period": "From application to keys",
+    "imageAlt": "House keys on a table at closing",
+    "items": {
+      "apply": {
+        "label": "Hour 0",
+        "title": "Credit application",
+        "body": "Apply online with the Mortgage Wingman you choose and upload whatever documents you have."
+      },
+      "ccmp": {
+        "label": "Within 4 hours",
+        "title": "Your CCMP",
+        "body": "Our goal: your Contingent Clear Mortgage Plan scheduled with price range, monthly payment and estimated funds to close."
+      },
+      "review": {
+        "label": "Docs in",
+        "title": "Wingman review",
+        "body": "Your Mortgage Wingman reviews every document you submit."
+      },
+      "cmp": {
+        "label": "Docs accepted",
+        "title": "Your CMP",
+        "body": "A Clear Mortgage Plan zeroes in on your financial home targets, so you avoid surprises."
+      },
+      "contract": {
+        "label": "Shop",
+        "title": "Contract with confidence",
+        "body": "Search for your home and sign a Contract to Purchase, or refinance for your purpose, with your CMP in hand."
+      },
+      "clear": {
+        "label": "<15 days avg",
+        "title": "Clear to close",
+        "body": "Fast turn times from submission to clear to close, under 15 days on average."
+      },
+      "keys": {
+        "label": "Mission complete",
+        "title": "Keys in hand",
+        "body": "Close with confidence, and keep your Wingman for the next mission."
+      }
+    }
+  },
+  "SolutionsTeaser": {
+    "title": "Targeting solutions for purchase and/or refinance",
+    "body": "From VA and FHA to DSCR, bank statement and construction loans, our crew matches your mission to the right program.",
+    "cta": "Find my loan",
+    "ctaHint": "Answer a few questions and see programs that could fit."
+  },
+  "VaSpotlight": {
+    "title": "VA home loans, flown by specialists",
+    "body": "Our Certified Military Home Specialists® know the VA home loan benefit inside and out, so you can put it to work with no down payment and no monthly mortgage insurance.",
+    "cta": "Explore VA loans"
+  },
+  "ApplyOnline": {
+    "title": "Select your Mortgage Wingman",
+    "body": "Pick the advisor you want on your mission. Each Wingman has their own secure application.",
+    "apply": "Apply with {name}",
+    "contact": "Contact info",
+    "listLabel": "TGMA crew members"
+  },
+  "ContactSection": {
+    "title": "Ready when you are",
+    "body": "Tell us about your mission and a Wingman will reach out. Prefer to talk now? Call us.",
+    "callNow": "Call now",
+    "emailUs": "Email us",
+    "form": {
+      "title": "Send a message",
+      "name": "Full name",
+      "namePlaceholder": "Jane Doe",
+      "email": "Email",
+      "emailPlaceholder": "jane@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "(555) 555-5555",
+      "state": "Property state",
+      "statePlaceholder": "Select a state",
+      "goal": "Your mission",
+      "goalPlaceholder": "Select a goal",
+      "goals": {
+        "buy": "Buy a home",
+        "refinance": "Refinance",
+        "cash-out": "Take cash out",
+        "va": "Use my VA benefit",
+        "invest": "Invest in real estate",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Anything we should know?",
+      "consent": "By checking this box, I consent to receive text messages from Top Gun Mortgage Advisors® about my inquiry, including loan status updates, appointment reminders, rate alerts and marketing messages. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.",
+      "consentPrefix": "See our",
+      "privacy": "Privacy Policy",
+      "and": "and",
+      "terms": "Terms of Service",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "successTitle": "Message received",
+      "successBody": "Thanks, {name}. Online messages are still being connected, so for the fastest response please call us at (844) 845-TGMA.",
+      "sendAnother": "Send another message",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid 10-digit phone number.",
+        "state": "Please choose a state.",
+        "goal": "Please choose a goal.",
+        "consent": "Please confirm your consent to be contacted."
+      },
+      "notLicensed": "Not listed? We currently originate in these 14 states."
+    }
+  },
+  "Machine": {
+    "ariaLabel": "Interactive 3D model of the TGMA mortgage process: Apply, CCMP, Wingman Review, CMP and Clear to Close. Drag to rotate. Hover or tap a station for details.",
+    "plate": {
+      "title": "TOP GUN MORTGAGE ADVISORS®",
+      "sub": "Mission control",
+      "line": "PROCESS-POWERED    /    CLIENT-FOCUSED",
+      "no": "NMLS# 2108504"
+    },
+    "step": "Step",
+    "stations": {
+      "apply": {
+        "name": "Apply",
+        "output": "application",
+        "desc": "Submit your credit application with the Wingman you choose. Upload whatever docs you have."
+      },
+      "ccmp": {
+        "name": "CCMP",
+        "output": "plan",
+        "desc": "Your Contingent Clear Mortgage Plan, targeted within 4 hours: price range, monthly payment and funds to close."
+      },
+      "review": {
+        "name": "Wingman Review",
+        "output": "documents",
+        "desc": "Your Mortgage Wingman reviews every document you upload."
+      },
+      "cmp": {
+        "name": "CMP",
+        "output": "clear plan",
+        "desc": "Docs submitted, reviewed and accepted: a Clear Mortgage Plan that zeroes in on your home targets."
+      },
+      "close": {
+        "name": "Clear to Close",
+        "output": "keys",
+        "desc": "From submission to clear to close in under 15 days, on average."
+      }
+    },
+    "badge": [
+      "YOUR",
+      "MISSION."
+    ],
+    "ticker": [
+      "From application —",
+      "to clear to close.",
+      "Your Wingman",
+      "is already at work."
+    ],
+    "queue": {
+      "title": "DOCS REVIEW",
+      "count": "03 / 08",
+      "items": [
+        "Pay stubs",
+        "Bank statements",
+        "W-2 / 1099"
+      ],
+      "active": "REVIEWING",
+      "queued": "QUEUED"
+    },
+    "page": {
+      "title": "YOUR CMP",
+      "nav": "Price    Payment    Funds",
+      "headA": [
+        "NO",
+        "SURPRISES."
+      ],
+      "headB": [
+        "Your plan.",
+        "Already clear."
+      ],
+      "lede": [
+        "Price range, payment and",
+        "funds needed to close."
+      ],
+      "cta": "Shop with confidence  ↗",
+      "footer": "BUILT BY YOUR WINGMAN"
+    },
+    "channel": "STATUS",
+    "list": {
+      "title": "YOUR MISSIONS",
+      "subtitle": "Today, 3 new",
+      "names": [
+        "Anna",
+        "Michael",
+        "Maria"
+      ],
+      "statuses": [
+        "Application in",
+        "CCMP scheduled",
+        "CMP ready"
+      ]
+    },
+    "card": {
+      "initial": "A",
+      "name": "Anna",
+      "action": "Application  +"
+    },
+    "total": {
+      "label": "AVG TO CLEAR TO CLOSE",
+      "value": "<15d"
+    },
+    "receipt": {
+      "title": "CLOSING",
+      "sub": "MISSION REPORT",
+      "item": "Clear to close",
+      "qty": "Day 14",
+      "paid": "KEYS",
+      "thanks": "Welcome home!",
+      "no": "No. 0001"
+    },
+    "coin": "★",
+    "script": {
+      "title": "CCMP",
+      "line": "01 / Price range",
+      "done": "READY  ✓"
+    },
+    "order": {
+      "line1": "NEW",
+      "line2": "FILE",
+      "name": "Anna",
+      "ref": "LOAN / 01"
+    },
+    "journey": [
+      [
+        "Application in",
+        "Apply: a credit application from Anna"
+      ],
+      [
+        "Building the CCMP",
+        "CCMP: price, payment, funds to close"
+      ],
+      [
+        "Reviewing documents",
+        "Wingman Review: every doc checked"
+      ],
+      [
+        "Issuing the CMP",
+        "CMP: no surprises"
+      ],
+      [
+        "Clear to close",
+        "Close: keys in hand"
+      ]
+    ],
+    "loading": "Assembling mission control",
+    "errorTitle": "Could not start the 3D scene",
+    "errorBody": "Check that WebGL is turned on in your browser.",
+    "retry": "Try again"
+  },
+  "Goals": {
+    "title": "What's your mission?",
+    "body": "Pick a starting point. Your Wingman builds the plan from there.",
+    "items": {
+      "buy": {
+        "title": "Buy a home",
+        "body": "Conventional, FHA, USDA, renovation and down payment assistance."
+      },
+      "refinance": {
+        "title": "Refinance",
+        "body": "Answer five quick questions to find refinance and cash-out options."
+      },
+      "va": {
+        "title": "Use my VA benefit",
+        "body": "No down payment and no monthly mortgage insurance for eligible borrowers."
+      },
+      "invest": {
+        "title": "Invest in property",
+        "body": "DSCR, fix and flip, bridge and commercial financing."
+      }
+    },
+    "trust": {
+      "label": "Licensing and credentials",
+      "eho": "Equal Housing Opportunity",
+      "nmls": "NMLS# 2108504",
+      "nmlsAccess": "Look us up on NMLS Consumer Access",
+      "cmhs": "Certified Military Home Specialists®",
+      "cma": "Certified Mortgage Advisor®",
+      "states": "Licensed in 14 states"
+    }
+  },
+  "Audiences": {
+    "title": "Home loans for every mission",
+    "body": "Tell us where you're headed. We'll match you with the right program and the right Wingman.",
+    "items": {
+      "firstTime": {
+        "title": "First-time buyers",
+        "body": "FHA, conventional and down payment assistance, with a CCMP that shows your price range before you shop.",
+        "link": "Explore core programs"
+      },
+      "military": {
+        "title": "Veterans and military families",
+        "body": "VA home loans guided by our Certified Military Home Specialists®.",
+        "link": "See VA home loans"
+      },
+      "investors": {
+        "title": "Real estate investors",
+        "body": "DSCR, fix and flip, hard money and commercial loans.",
+        "link": "Explore specialty programs"
+      },
+      "selfEmployed": {
+        "title": "Self-employed borrowers",
+        "body": "Qualify with bank statements, 1099 income or asset utilization.",
+        "link": "Explore strategic programs"
+      },
+      "medical": {
+        "title": "Medical professionals",
+        "body": "Doctor loans for qualifying professional designations.",
+        "link": "Explore strategic programs"
+      },
+      "homeowners": {
+        "title": "Homeowners",
+        "body": "Refinance, HELOC, home equity loans and reverse mortgages.",
+        "link": "Explore core programs"
+      }
+    }
+  },
+  "Partners": {
+    "title": "Win more offers with a Wingman on your deal",
+    "body": "For real estate agents: your buyers shop with a written plan, and you work with a crew that keeps the deal moving.",
+    "cta": "Talk to a Wingman",
+    "points": {
+      "plan": {
+        "title": "Buyers with a plan",
+        "body": "Every applicant gets a CCMP, targeted within 4 hours, and a CMP once their documents are reviewed and accepted."
+      },
+      "speed": {
+        "title": "Under 15 days to clear to close",
+        "body": "Our average from submission to clear to close."
+      },
+      "comms": {
+        "title": "Elite communication",
+        "body": "A proven process and a Wingman who keeps you and your buyer informed from application to closing."
+      }
+    }
+  },
+  "HomeFaq": {
+    "title": "Questions, answered",
+    "body": "Still wondering? Call (844) 845-TGMA and a Wingman will walk you through it.",
+    "items": {
+      "ccmp": {
+        "q": "What is a Contingent Clear Mortgage Plan (CCMP)?",
+        "a": "Every client with a credit application receives a CCMP tailored to their financial goals: price range, monthly payment and estimated funds needed to close, based on the application. Our goal is to schedule your CCMP within 4 hours of your credit application, based on whatever documents you were able to upload."
+      },
+      "cmp": {
+        "q": "What is a Clear Mortgage Plan (CMP)?",
+        "a": "Once all your documents are submitted, reviewed and accepted, your CCMP becomes a CMP. It zeroes in on your home targets, so you can search for your home and sign a Contract to Purchase, or refinance, with confidence and without surprises."
+      },
+      "speed": {
+        "q": "How fast can you close?",
+        "a": "Our average from submission to clear to close is under 15 days. Your own timeline depends on your loan program, documents and contract."
+      },
+      "va": {
+        "q": "Do you offer VA home loans?",
+        "a": "Yes. Our Certified Military Home Specialists® help eligible Veterans, active-duty service members and surviving spouses use their VA benefit, with no down payment and no monthly mortgage insurance."
+      },
+      "selfEmployed": {
+        "q": "I'm self-employed. Can I still qualify?",
+        "a": "Often, yes. Our strategic programs include bank statement, 1099-only and asset utilization options that look at how you actually earn."
+      },
+      "states": {
+        "q": "Which states are you licensed in?",
+        "a": "Top Gun Mortgage Advisors® is licensed in Alabama, California, Florida, Georgia, Illinois, Indiana, Michigan, Minnesota, North Carolina, Ohio, Pennsylvania, South Carolina, Tennessee and Virginia, and is headquartered in Orlando, Florida."
+      },
+      "who": {
+        "q": "Who is Top Gun Mortgage Advisors®?",
+        "a": "We're a registered d/b/a of Mpire Financial Group LLC, NMLS# 2108504, a mortgage broker and correspondent lender. With nearly a century of collective mortgage experience, we partner with almost 100 underwriting companies to find the right loan for each mission."
+      },
+      "start": {
+        "q": "How do I get started?",
+        "a": "Choose your Mortgage Wingman on this page and apply through their secure online application, or call (844) 845-TGMA, Monday to Friday, 9:00 am to 6:00 pm."
+      }
+    }
+  }
+}

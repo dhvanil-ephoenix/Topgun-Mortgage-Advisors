@@ -1,0 +1,59 @@
+{
+  "Crew": {
+    "ranks": {
+      "partner": "Partner",
+      "wingman": "Wingman",
+      "support": "Wingman Support"
+    },
+    "nmls": "NMLS# {nmls}",
+    "members": {
+      "john-crivea": {
+        "credentials": "Certified Mortgage Advisor®, Certified Military Home Specialist®"
+      },
+      "robert-balding": {
+        "credentials": "Mortgage Advisor, Certified Military Home Specialist®"
+      },
+      "alex-klein": {
+        "credentials": "Mortgage Advisor, Processor"
+      },
+      "diane-yates": {
+        "credentials": "TGMA Ambassador & CSLE™"
+      },
+      "amaylia-aiken": {
+        "credentials": "Mortgage Advisor"
+      },
+      "monica-armatrading": {
+        "credentials": "Mortgage Advisor"
+      },
+      "crystal-mccaster": {
+        "credentials": "Mortgage Advisor"
+      },
+      "khalia-cross": {
+        "credentials": "Mortgage Advisor"
+      },
+      "john-ortiz": {
+        "credentials": "Mortgage Advisor"
+      },
+      "lavena-crivea": {
+        "credentials": "Customer Service, Pipeline Manager, Business Development Representative"
+      }
+    },
+    "photoAlt": "Portrait of {name}"
+  },
+  "States": {
+    "AL": "Alabama",
+    "CA": "California",
+    "FL": "Florida",
+    "GA": "Georgia",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "MI": "Michigan",
+    "MN": "Minnesota",
+    "NC": "North Carolina",
+    "OH": "Ohio",
+    "PA": "Pennsylvania",
+    "SC": "South Carolina",
+    "TN": "Tennessee",
+    "VA": "Virginia"
+  }
+}
